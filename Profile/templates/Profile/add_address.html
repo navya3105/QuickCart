@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .add-address-page {
+        background: #fafafa;
+        min-height: 100vh;
+        padding: 60px 0;
+    }
+    
+    .form-card {
+        background: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 40px;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .form-title {
+        font-size: 1.8rem;
+        font-weight: 300;
+        color: #1a1a1a;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+    
+    .form-label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+    }
+    
+    .form-control, .form-select {
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        border-color: #1a1a1a;
+        box-shadow: none;
+    }
+    
+    .form-check-input:checked {
+        background-color: #1a1a1a;
+        border-color: #1a1a1a;
+    }
+    
+    .form-check-input:focus {
+        box-shadow: none;
+        border-color: #1a1a1a;
+    }
+    
+    .btn-save {
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: 8px;
+        font-weight: 500;
+        width: 100%;
+        transition: all 0.2s ease;
+    }
+    
+    .btn-save:hover {
+        background: #000;
+        color: white;
+    }
+    
+    .btn-cancel {
+        background: white;
+        color: #1a1a1a;
+        border: 1px solid #e5e5e5;
+        padding: 14px;
+        border-radius: 8px;
+        font-weight: 500;
+        width: 100%;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: block;
+        text-align: center;
+    }
+    
+    .btn-cancel:hover {
+        border-color: #1a1a1a;
+        color: #1a1a1a;
+    }
+</style>
+
+<div class="add-address-page">
+    <div class="container">
+        <div class="form-card">
+            <h2 class="form-title">Add New Address</h2>
+            
+            <form method="POST">
+                {% csrf_token %}
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="full_name" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" name="phone_number" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Address Line 1</label>
+                    <input type="text" name="address_line1" class="form-control" placeholder="Street address, P.O. box" required>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Address Line 2 (Optional)</label>
+                    <input type="text" name="address_line2" class="form-control" placeholder="Apartment, suite, unit, building, floor, etc.">
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">City</label>
+                        <input type="text" name="city" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">State / Province</label>
+                        <input type="text" name="state" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Postal Code</label>
+                        <input type="text" name="postal_code" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Country</label>
+                        <input type="text" name="country" class="form-control" value="USA" required>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label">Address Type</label>
+                    <select name="address_type" class="form-select">
+                        <option value="shipping">Shipping</option>
+                        <option value="billing">Billing</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="is_default" id="is_default">
+                        <label class="form-check-label" for="is_default" style="font-weight: 400; color: #666;">
+                            Set as default address
+                        </label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-save mb-2">Save Address</button>
+                <a href="{% url 'profile' %}" class="btn-cancel">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock content %}

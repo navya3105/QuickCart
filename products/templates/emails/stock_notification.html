@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Back in Stock</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: #1a1a1a;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .product-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #1a1a1a;
+        }
+        .product-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 0 0 10px 0;
+        }
+        .product-price {
+            font-size: 18px;
+            color: #666;
+            font-weight: 500;
+        }
+        .variant-info {
+            background: #e3f2fd;
+            border-radius: 6px;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #1976d2;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #1a1a1a;
+            color: white;
+            padding: 16px 32px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            margin: 20px 0;
+            transition: all 0.2s ease;
+        }
+        .cta-button:hover {
+            background: #000;
+            color: white;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+        .greeting {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Great News!</h1>
+        </div>
+        
+        <div class="content">
+            <p class="greeting">Hi {{ user.first_name|default:user.username }},</p>
+            
+            <p class="message">
+                The product you've been waiting for is now back in stock and ready for purchase!
+            </p>
+            
+            <div class="product-info">
+                <div class="product-name">{{ product.name }}</div>
+                <div class="product-price">${{ product.price }}</div>
+                {% if variant %}
+                <div class="variant-info">
+                    <strong>{{ variant.get_variant_type_display }}:</strong> {{ variant.name }}
+                    {% if variant.price_adjustment != 0 %}
+                        (Final Price: ${{ variant.final_price }})
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <p class="message">
+                Don't wait too long - popular items tend to sell out quickly!
+            </p>
+            
+            <div style="text-align: center;">
+                <a href="{{ product.get_absolute_url }}" class="cta-button">
+                    Shop Now
+                </a>
+            </div>
+            
+            <p style="color: #666; font-size: 14px; margin-top: 30px;">
+                <strong>Note:</strong> You're receiving this email because you requested to be notified when this product becomes available. 
+                If you no longer wish to receive these notifications, you can manage your preferences in your account settings.
+            </p>
+        </div>
+        
+        <div class="footer">
+            <p>Thank you for shopping with E-Shop!</p>
+            <p style="margin: 5px 0 0 0;">This is an automated message, please do not reply to this email.</p>
+        </div>
+    </div>
+</body>
+</html>

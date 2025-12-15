@@ -1,0 +1,26 @@
+# Requirements for E-commerce Django Project
+
+# Core Django
+Django==4.2.27
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Image handling (for product images, profile pictures)
+Pillow==10.0.0
+
+# Database (for production - PostgreSQL)
+# psycopg2-binary==2.9.7
+
+# Email backend (for production)
+# django-ses==3.5.0
+
+# Security (for production)
+# django-cors-headers==4.3.1
+
+# Admin interface improvements (optional)
+# django-admin-interface==0.26.0
+
+# Development tools (optional)
+# django-debug-toolbar==4.2.0
+# django-extensions==3.2.3

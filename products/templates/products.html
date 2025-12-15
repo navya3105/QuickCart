@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<!-- Page Header -->
+<div class="row mb-4">
+    <div class="col-12">
+        <h1 class="text-center mb-3">Our Products</h1>
+        <p class="text-center text-muted">Discover our wide range of quality products</p>
+    </div>
+</div>
+
+<!-- Filters and Search Section -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h5>Filters</h5>
+            </div>
+            <div class="card-body">
+                <form method="GET" action="{% url 'products' %}" id="filterForm">
+                    <!-- Categories Filter -->
+                    <h6>Categories</h6>
+                    {% for category in categories %}
+                    <div class="form-check">
+                        <input class="form-check-input category-filter" type="checkbox" name="category" 
+                               value="{{ category.name }}" id="{{ category.name }}"
+                               {% if category.name in selected_categories %}checked{% endif %}>
+                        <label class="form-check-label" for="{{ category.name }}">
+                            {{ category.get_name_display }}
+                        </label>
+                    </div>
+                    {% endfor %}
+                    
+                    <hr>
+                    
+                    <!-- Price Range Filter -->
+                    <h6>Price Range</h6>
+                    <div class="mb-3">
+                        <label for="minPrice" class="form-label">Min: $<span id="minPriceValue">{{ min_price }}</span></label>
+                        <input type="range" class="form-range" min="0" max="1000" step="10" 
+                               id="minPrice" name="min_price" value="{{ min_price }}">
+                    </div>
+                    <div class="mb-3">
+                        <label for="maxPrice" class="form-label">Max: $<span id="maxPriceValue">{{ max_price }}</span></label>
+                        <input type="range" class="form-range" min="0" max="1000" step="10" 
+                               id="maxPrice" name="max_price" value="{{ max_price }}">
+                    </div>
+                    
+                    <!-- Keep search query -->
+                    {% if search_query %}
+                    <input type="hidden" name="search" value="{{ search_query }}">
+                    {% endif %}
+                    
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Apply Filters</button>
+                    <a href="{% url 'products' %}" class="btn btn-outline-secondary w-100 mt-2">Clear All</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <!-- Search and Sort Bar -->
+        <div class="row mb-3">
+            <div class="col-md-8">
+                <form method="GET" action="{% url 'products' %}" class="input-group">
+                    <input type="text" class="form-control" name="search" 
+                           placeholder="Search products..." value="{{ search_query }}">
+                    
+                    <!-- Keep filters when searching -->
+                    {% for cat in selected_categories %}
+                    <input type="hidden" name="category" value="{{ cat }}">
+                    {% endfor %}
+                    {% if min_price %}
+                    <input type="hidden" name="min_price" value="{{ min_price }}">
+                    {% endif %}
+                    {% if max_price %}
+                    <input type="hidden" name="max_price" value="{{ max_price }}">
+                    {% endif %}
+                    
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </form>
+            </div>
+            <div class="col-md-4">
+                <select class="form-select" id="sortSelect" onchange="applySort()">
+                    <option value="-created_at">Sort by: Featured</option>
+                    <option value="price_low">Price: Low to High</option>
+                    <option value="price_high">Price: High to Low</option>
+                    <option value="newest">Newest First</option>
+                    <option value="name">Name: A-Z</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Products Count -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <p class="text-muted">Showing {{ products.count }} product{{ products.count|pluralize }}</p>
+            </div>
+        </div>
+        
+        <!-- Products Grid -->
+        <div class="row">
+            {% if products %}
+                {% for product in products %}
+                <div class="col-md-4 col-sm-6 mb-4">
+                    <div class="card h-100">
+                        <a href="{% url 'product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
+                            {% if product.image %}
+                                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 250px; object-fit: cover;">
+                            {% else %}
+                                <img src="https://via.placeholder.com/300x250?text=No+Image" class="card-img-top" alt="{{ product.name }}">
+                            {% endif %}
+                        </a>
+                        
+                        <!-- Out of Stock Badge -->
+                        {% if not product.is_in_stock %}
+                        <div class="position-absolute top-0 end-0 m-2">
+                            <span class="badge bg-danger">Out of Stock</span>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-primary mb-2 align-self-start">{{ product.category.get_name_display }}</span>
+                            <a href="{% url 'product_detail' product.slug %}" style="text-decoration: none; color: inherit;">
+                                <h5 class="card-title">{{ product.name }}</h5>
+                            </a>
+                            <p class="card-text text-muted">{{ product.description|truncatewords:10 }}</p>
+                            
+                            <!-- Rating Display -->
+                            {% if product.get_average_rating > 0 %}
+                            <div class="mb-2">
+                                <div style="display: flex; align-items: center; gap: 5px; font-size: 0.9rem;">
+                                    {% for i in "12345" %}
+                                        <span style="color: {% if i|add:0 <= product.get_average_rating %}#ffc107{% else %}#ddd{% endif %};">★</span>
+                                    {% endfor %}
+                                    <span class="text-muted">({{ product.get_rating_count }})</span>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="mt-auto">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="h5 mb-0 text-primary">${{ product.price }}</span>
+                                    <span class="text-muted">
+                                        <small>
+                                            {% if product.stock > 0 %}
+                                                Stock: {{ product.stock }}
+                                            {% else %}
+                                                <span class="text-danger">Out of Stock</span>
+                                            {% endif %}
+                                        </small>
+                                    </span>
+                                </div>
+                                
+                                <div class="d-flex gap-2">
+                                    {% if product.is_in_stock %}
+                                        <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary flex-fill">
+                                            <i class="fas fa-shopping-cart"></i> Add to Cart
+                                        </a>
+                                    {% else %}
+                                        <button class="btn btn-secondary flex-fill" disabled>
+                                            Out of Stock
+                                        </button>
+                                    {% endif %}
+                                    <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-primary">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center py-5">
+                    <h4 class="text-muted">No products found.</h4>
+                    {% if search_query or selected_categories %}
+                    <p>Try adjusting your filters or search terms.</p>
+                    <a href="{% url 'products' %}" class="btn btn-primary">Clear Filters</a>
+                    {% else %}
+                    <p>Check back later for new arrivals!</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<script>
+// Update price range display values
+document.getElementById('minPrice').addEventListener('input', function() {
+    document.getElementById('minPriceValue').textContent = this.value;
+});
+
+document.getElementById('maxPrice').addEventListener('input', function() {
+    document.getElementById('maxPriceValue').textContent = this.value;
+});
+
+// Handle sorting
+function applySort() {
+    const sortValue = document.getElementById('sortSelect').value;
+    const url = new URL(window.location.href);
+    url.searchParams.set('sort', sortValue);
+    window.location.href = url.toString();
+}
+
+// Set selected sort option on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const sortParam = urlParams.get('sort');
+    if (sortParam) {
+        document.getElementById('sortSelect').value = sortParam;
+    }
+});
+</script>
+
+{% endblock content %}

@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .cart-page {
+        background: #fafafa;
+        min-height: 100vh;
+        padding: 60px 0;
+    }
+    
+    .cart-header {
+        margin-bottom: 50px;
+    }
+    
+    .cart-header h1 {
+        font-size: 2.5rem;
+        font-weight: 300;
+        color: #1a1a1a;
+        letter-spacing: -0.5px;
+    }
+    
+    .cart-item-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e5e5e5;
+        transition: all 0.2s ease;
+        margin-bottom: 20px;
+    }
+    
+    .cart-item-card:hover {
+        border-color: #1a1a1a;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    
+    .product-image-container {
+        overflow: hidden;
+        border-radius: 8px;
+    }
+    
+    .product-image {
+        width: 100%;
+        height: 110px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    
+    .product-name {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+    }
+    
+    .product-category {
+        font-size: 0.85rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .quantity-control {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #e5e5e5;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    .quantity-btn {
+        width: 38px;
+        height: 38px;
+        border: none;
+        background: white;
+        color: #1a1a1a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+    
+    .quantity-btn:hover {
+        background: #1a1a1a;
+        color: white;
+    }
+    
+    .quantity-display {
+        background: white;
+        border: none;
+        width: 50px;
+        text-align: center;
+        font-weight: 500;
+        font-size: 15px;
+        color: #1a1a1a;
+        border-left: 1px solid #e5e5e5;
+        border-right: 1px solid #e5e5e5;
+    }
+    
+    .price-text {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: #1a1a1a;
+    }
+    
+    .remove-btn {
+        background: white;
+        color: #dc3545;
+        border: 1px solid #dc3545;
+        padding: 6px 18px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        transition: all 0.2s ease;
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .remove-btn:hover {
+        background: #dc3545;
+        color: white;
+    }
+    
+    .summary-card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e5e5e5;
+        position: sticky;
+        top: 100px;
+    }
+    
+    .summary-header {
+        padding: 30px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+    
+    .summary-header h4 {
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin: 0;
+    }
+    
+    .checkout-btn {
+        background: #1a1a1a;
+        border: none;
+        padding: 16px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        color: white;
+        transition: all 0.2s ease;
+        letter-spacing: 0.3px;
+    }
+    
+    .checkout-btn:hover {
+        background: #1a81dbff;
+        transform: translateY(-1px);
+    }
+    
+    .continue-shopping-btn {
+        border: 1px solid #e5e5e5;
+        color: #1a1a1a;
+        border-radius: 8px;
+        padding: 14px;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        background: white;
+    }
+    
+    .continue-shopping-btn:hover {
+        border-color: #1a1a1a;
+        color: #1a1a1a;
+    }
+    
+    .trust-badge {
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 25px;
+        margin-top: 20px;
+    }
+    
+    .trust-badge-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .trust-badge-item:last-child {
+        margin-bottom: 0;
+    }
+    
+    .trust-badge-item i {
+        margin-right: 12px;
+        color: #1a1a1a;
+        font-size: 16px;
+    }
+    
+    .empty-cart {
+        background: white;
+        padding: 100px 40px;
+        border-radius: 12px;
+        border: 1px solid #e5e5e5;
+    }
+    
+    .empty-cart h2 {
+        font-weight: 400;
+        color: #1a1a1a;
+    }
+    
+    .divider {
+        border-top: 1px solid #e5e5e5;
+        margin: 15px 0;
+    }
+    
+    .items-count {
+        background: #1a1a1a;
+        color: white;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+</style>
+
+<div class="cart-page">
+    <div class="container">
+        <div class="cart-header">
+            <h1>Shopping Cart</h1>
+            <p class="text-muted">Review your items before checkout</p>
+        </div>
+        
+        {% if cart_items %}
+            <div class="row">
+                <div class="col-lg-8">
+                    {% for item in cart_items %}
+                    <div class="cart-item-card">
+                        <div class="card-body p-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-2">
+                                    <div class="product-image-container">
+                                        {% if item.product.image %}
+                                            <img src="{{ item.product.image.url }}" class="product-image" alt="{{ item.product.name }}">
+                                        {% else %}
+                                            <div class="bg-light p-4 rounded d-flex align-items-center justify-content-center" style="height: 110px;">
+                                                <i class="fas fa-image fa-2x text-secondary"></i>
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <h6 class="product-name">{{ item.product.name }}</h6>
+                                    <p class="product-category mb-0">{{ item.product.category.get_name_display }}</p>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <small class="text-muted d-block mb-1">Price</small>
+                                    <span class="price-text">${{ item.product.price }}</span>
+                                </div>
+                                <div class="col-md-3 text-center">
+                                    <small class="text-muted d-block mb-2">Quantity</small>
+                                    <div class="quantity-control">
+                                        <a href="{% url 'decrease_quantity' item.id %}" class="quantity-btn">
+                                            <i class="fas fa-minus"></i>
+                                        </a>
+                                        <input type="text" class="quantity-display" value="{{ item.quantity }}" readonly>
+                                        {% if item.quantity < item.product.stock %}
+                                            <a href="{% url 'increase_quantity' item.id %}" class="quantity-btn">
+                                                <i class="fas fa-plus"></i>
+                                            </a>
+                                        {% else %}
+                                            <span class="quantity-btn" style="opacity: 0.5; cursor: not-allowed;" title="Maximum stock reached">
+                                                <i class="fas fa-plus"></i>
+                                            </span>
+                                        {% endif %}
+                                    </div>
+                                    <small class="text-muted">{{ item.product.stock }} available</small>
+                                </div>
+                                <div class="col-md-2 text-center">
+                                    <small class="text-muted d-block mb-1">Subtotal</small>
+                                    <div class="price-text mb-2">${% widthratio item.product.price 1 item.quantity %}</div>
+                                    <a href="{% url 'remove_from_cart' item.id %}" class="remove-btn">
+                                        <i class="fas fa-trash-alt"></i> Remove
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="summary-card">
+                        <div class="summary-header">
+                            <h4>Order Summary</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="text-muted">Total Items</span>
+                                <span class="items-count">{{ cart_items.count }}</span>
+                            </div>
+                            
+                            <div class="divider"></div>
+                            
+                            <a href="{% url 'checkout' %}" class="btn checkout-btn w-100 mb-2">
+                                Proceed to Checkout
+                            </a>
+                            <a href="{% url 'products' %}" class="btn continue-shopping-btn w-100">
+                                Continue Shopping
+                            </a>
+                            
+                            <div class="trust-badge">
+                                <div class="trust-badge-item">
+                                    <i class="fas fa-truck"></i>
+                                    <span>Free shipping over $50</span>
+                                </div>
+                                <div class="trust-badge-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Secure payment</span>
+                                </div>
+                                <div class="trust-badge-item">
+                                    <i class="fas fa-undo"></i>
+                                    <span>30-day returns</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="empty-cart text-center">
+                <i class="fas fa-shopping-cart fa-4x text-muted mb-4"></i>
+                <h2 class="mb-3">Your cart is empty</h2>
+                <p class="text-muted mb-4">Start adding products to your cart</p>
+                <a href="{% url 'products' %}" class="btn checkout-btn btn-lg">
+                    Browse Products
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock content %}

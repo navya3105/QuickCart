@@ -1,0 +1,219 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .detail-page {
+        background: #fafafa;
+        min-height: 100vh;
+        padding: 80px 0;
+    }
+    .detail-header {
+        margin-bottom: 40px;
+    }
+    .detail-title {
+        font-size: 2rem;
+        font-weight: 300;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+    }
+    .status-badge {
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        display: inline-block;
+        margin-bottom: 20px;
+    }
+    .status-pending { background: #fef3c7; color: #92400e; }
+    .status-confirmed { background: #d1fae5; color: #065f46; }
+    .status-shipped { background: #dbeafe; color: #1e40af; }
+    .status-delivered { background: #dcfce7; color: #166534; }
+    .status-cancelled { background: #fee2e2; color: #991b1b; }
+    
+    .detail-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+    }
+    .detail-card {
+        background: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        padding: 30px;
+    }
+    .card-title {
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+    .order-item {
+        display: flex;
+        align-items: center;
+        padding: 20px 0;
+        border-bottom: 1px solid #e5e5e5;
+    }
+    .order-item:last-child {
+        border-bottom: none;
+    }
+    .item-image {
+        width: 80px;
+        height: 80px;
+        border-radius: 8px;
+        object-fit: cover;
+        margin-right: 20px;
+    }
+    .item-details {
+        flex: 1;
+    }
+    .item-name {
+        font-size: 1rem;
+        font-weight: 500;
+        color: #1a1a1a;
+        margin-bottom: 5px;
+    }
+    .item-price {
+        font-size: 0.9rem;
+        color: #666;
+    }
+    .item-quantity {
+        font-size: 0.9rem;
+        color: #666;
+        margin-left: 20px;
+    }
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid #e5e5e5;
+    }
+    .info-row:last-child {
+        border-bottom: none;
+        font-weight: 500;
+        font-size: 1.1rem;
+    }
+    .info-label {
+        color: #666;
+    }
+    .info-value {
+        color: #1a1a1a;
+    }
+    .address-text {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        color: #666;
+        white-space: pre-line;
+        margin-top: 15px;
+    }
+    .back-btn {
+        background: white;
+        color: #1a1a1a;
+        border: 1px solid #e5e5e5;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        text-decoration: none;
+        margin-bottom: 20px;
+        display: inline-block;
+        transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+        border-color: #1a1a1a;
+        color: #1a1a1a;
+    }
+</style>
+
+<div class="detail-page">
+    <div class="container">
+        <a href="{% url 'order_history' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Orders
+        </a>
+        
+        <div class="detail-header">
+            <h1 class="detail-title">Order {{ order.order_number }}</h1>
+            <div class="status-badge status-{{ order.status }}">
+                {{ order.get_status_display }}
+            </div>
+            <p style="color: #666;">Placed on {{ order.created_at|date:"F d, Y g:i A" }}</p>
+        </div>
+        
+        <div class="detail-grid">
+            <div class="detail-card">
+                <h3 class="card-title">Order Items</h3>
+                {% for item in order.items.all %}
+                <div class="order-item">
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="item-image">
+                    {% else %}
+                        <img src="https://via.placeholder.com/80x80?text={{ item.product.name|slice:':1' }}" alt="{{ item.product.name }}" class="item-image">
+                    {% endif %}
+                    <div class="item-details">
+                        <div class="item-name">{{ item.product.name }}</div>
+                        <div class="item-price">${{ item.price }} each</div>
+                    </div>
+                    <div class="item-quantity">
+                        Qty: {{ item.quantity }}
+                    </div>
+                    <div style="margin-left: 20px; text-align: right;">
+                        <div style="font-size: 0.9rem; color: #666;">Subtotal</div>
+                        <div style="font-weight: 500; color: #1a1a1a;">
+                            ${{ item.get_total_price|floatformat:2 }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            <div>
+                <div class="detail-card">
+                    <h3 class="card-title">Order Summary</h3>
+                    <div class="info-row">
+                        <span class="info-label">Items Total</span>
+                        <span class="info-value">${{ order.total_amount }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Shipping</span>
+                        <span class="info-value">Free</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Total</span>
+                        <span class="info-value">${{ order.total_amount }}</span>
+                    </div>
+                </div>
+                
+                <div class="detail-card" style="margin-top: 20px;">
+                    <h3 class="card-title">Order Information</h3>
+                    <div class="info-row">
+                        <span class="info-label">Order Number</span>
+                        <span class="info-value">{{ order.order_number }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Order Date</span>
+                        <span class="info-value">{{ order.created_at|date:"M d, Y" }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Payment Status</span>
+                        <span class="info-value">{{ order.payment_status|capfirst }}</span>
+                    </div>
+                    {% if order.payment_method %}
+                    <div class="info-row">
+                        <span class="info-label">Payment Method</span>
+                        <span class="info-value">{{ order.payment_method }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="detail-card" style="margin-top: 20px;">
+                    <h3 class="card-title">Shipping Address</h3>
+                    <div class="address-text">{{ order.shipping_address }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
