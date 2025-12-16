@@ -38,6 +38,7 @@ else:
     ALLOWED_HOSTS = [
         'localhost', 
         '127.0.0.1', 
+        'ecommerce-website-897o.onrender.com',
         'ecommerce-website.onrender.com',
         '.onrender.com',
         '*.onrender.com'
@@ -209,6 +210,7 @@ CSRF_COOKIE_SAMESITE = 'Lax'
 
 # CSRF trusted origins - allow your domain
 CSRF_TRUSTED_ORIGINS = [
+    'https://ecommerce-website-897o.onrender.com',
     'https://ecommerce-website.onrender.com',
     'https://*.onrender.com',
 ]
