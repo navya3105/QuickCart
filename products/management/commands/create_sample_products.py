@@ -8,18 +8,15 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         # Create categories if they don't exist
         electronics, _ = Category.objects.get_or_create(
-            name='Electronics',
-            defaults={'description': 'Electronic items and gadgets'}
+            name=Category.ELECTRONICS
         )
         
-        clothing, _ = Category.objects.get_or_create(
-            name='Clothing',
-            defaults={'description': 'Clothing and apparel'}
+        fashion, _ = Category.objects.get_or_create(
+            name=Category.FASHION
         )
         
         books, _ = Category.objects.get_or_create(
-            name='Books',
-            defaults={'description': 'Books and literature'}
+            name=Category.BOOKS
         )
 
         # Sample products
@@ -29,7 +26,7 @@ class Command(BaseCommand):
                 'description': 'High-quality wireless headphones with noise cancellation',
                 'price': Decimal('99.99'),
                 'category': electronics,
-                'stock_quantity': 50,
+                'stock': 50,
                 'is_featured': True,
             },
             {
@@ -37,23 +34,23 @@ class Command(BaseCommand):
                 'description': 'Latest model smartphone with advanced features',
                 'price': Decimal('699.99'),
                 'category': electronics,
-                'stock_quantity': 25,
+                'stock': 25,
                 'is_featured': True,
             },
             {
                 'name': 'Cotton T-Shirt',
                 'description': 'Comfortable 100% cotton t-shirt',
                 'price': Decimal('19.99'),
-                'category': clothing,
-                'stock_quantity': 100,
+                'category': fashion,
+                'stock': 100,
                 'is_featured': False,
             },
             {
                 'name': 'Jeans',
                 'description': 'Classic blue jeans, various sizes',
                 'price': Decimal('49.99'),
-                'category': clothing,
-                'stock_quantity': 75,
+                'category': fashion,
+                'stock': 75,
                 'is_featured': False,
             },
             {
@@ -61,7 +58,7 @@ class Command(BaseCommand):
                 'description': 'Complete guide to Python programming',
                 'price': Decimal('29.99'),
                 'category': books,
-                'stock_quantity': 30,
+                'stock': 30,
                 'is_featured': True,
             },
         ]
