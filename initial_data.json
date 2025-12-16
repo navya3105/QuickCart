@@ -1,0 +1,353 @@
+[
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$lpgqoiLQLRV7L0kvBOBnRb$cAPquFhF8+Dvx+4aKvUbRXDes/w9c1dxhHtYhqPJ8CE=",
+    "last_login": "2025-12-15T06:08:21.292Z",
+    "is_superuser": true,
+    "username": "anil",
+    "first_name": "Anil",
+    "last_name": "chowdary",
+    "email": "anil@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2025-12-10T16:08:43.280Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "fields": {
+    "password": "pbkdf2_sha256$600000$GBTPLS9h6skIhHpuAxBo1v$dFXcf/Gf8x04ow0cT/dRHT0dd4NfVh/RPCfcVr+oo8M=",
+    "last_login": "2025-12-12T18:24:27.180Z",
+    "is_superuser": false,
+    "username": "test",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2025-12-12T18:24:26.877Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "h5e0y8i4ubtgutrc90g7hq6qsxl04tzn",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGllrx19Kes5grddrHECJFCcV4u4QKQW0b2beSyTc1pa2zksaizgLJU6_W0Z68LSDcsfpNkuap3UZs9wVedAur3Ph5-Vw_w4a9vatWUWtqzfBREeYEULW1kAgA9bwgNEDs_U-6yGSJhdVxQquKhoATI3i_QHJRTdB:1vV1kr:nBarsCfnl0OLwoMuQVFWciC-PTFY4jW2bBNmJ6DHweo",
+    "expire_date": "2025-12-29T06:08:21.293Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "jpk3endcevpjof1qm9ua2bxnfmyl1eag",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGllrx19Kes5grddrHECJFCcV4u4QKQW0b2beSyTc1pa2zksaizgLJU6_W0Z68LSDcsfpNkuap3UZs9wVedAur3Ph5-Vw_w4a9vatWUWtqzfBREeYEULW1kAgA9bwgNEDs_U-6yGSJhdVxQquKhoATI3i_QHJRTdB:1vTPHE:sMf2h_Pnll2jfF31rP81qGzq-6thn4RW9rfmZ7_y7n4",
+    "expire_date": "2025-12-24T18:51:04.711Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "zijhnn687ijkf42d2c5xst0ypu99u5zp",
+  "fields": {
+    "session_data": ".eJxVjDsOwjAQBe_iGllrx19Kes5grddrHECJFCcV4u4QKQW0b2beSyTc1pa2zksaizgLJU6_W0Z68LSDcsfpNkuap3UZs9wVedAur3Ph5-Vw_w4a9vatWUWtqzfBREeYEULW1kAgA9bwgNEDs_U-6yGSJhdVxQquKhoATI3i_QHJRTdB:1vUU83:MgRkvmxUqExcfjQ6rURf1kMxjvNt9Q3WIjzdwMdYDns",
+    "expire_date": "2025-12-27T18:14:03.558Z"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 1,
+  "fields": {
+    "name": "electronics"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 2,
+  "fields": {
+    "name": "fashion"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 3,
+  "fields": {
+    "name": "home_garden"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 4,
+  "fields": {
+    "name": "books"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 5,
+  "fields": {
+    "name": "sports"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 6,
+  "fields": {
+    "name": "beauty"
+  }
+},
+{
+  "model": "products.category",
+  "pk": 7,
+  "fields": {
+    "name": "toys"
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "name": "rain coat",
+    "description": "a waterproof or water-resistant garment worn on the upper body to shield the wearer from rain.",
+    "price": "100.00",
+    "stock": 10,
+    "image": "products/PVC-Rain-Coat-with-Hood.jpg",
+    "slug": "rain-coat",
+    "category": 2,
+    "created_at": "2025-12-13T18:21:27.424Z",
+    "updated_at": "2025-12-15T11:08:49.085Z",
+    "is_active": true,
+    "is_featured": true
+  }
+},
+{
+  "model": "products.review",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "user": [
+      "anil"
+    ],
+    "rating": 5,
+    "comment": "it is good",
+    "created_at": "2025-12-15T10:59:38.513Z",
+    "updated_at": "2025-12-15T10:59:38.513Z"
+  }
+},
+{
+  "model": "users.userprofile",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "anil"
+    ],
+    "email": "",
+    "phone": "1234567890",
+    "profile_picture": "profiles/images.jpeg"
+  }
+},
+{
+  "model": "Profile.address",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "anil"
+    ],
+    "full_name": "anil",
+    "phone_number": "6364752976462",
+    "address_line1": "Block 1, DivyaSree Omega, Survey No. 13, Kondapur Village, Hyderabad, Telangana 500084, India",
+    "address_line2": "",
+    "city": "hyderabad",
+    "state": "telangana",
+    "postal_code": "500070",
+    "country": "USA",
+    "address_type": "shipping",
+    "is_default": true,
+    "created_at": "2025-12-14T18:46:56.041Z",
+    "updated_at": "2025-12-14T18:46:56.041Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "anil"
+    ],
+    "order_number": "ORD-20251215-D9044B02",
+    "total_amount": "500.00",
+    "status": "cancelled",
+    "shipping_address": "anil\r\nBlock 1, DivyaSree Omega, Survey No. 13, Kondapur Village, Hyderabad, Telangana 500084, India\r\nhyderabad, telangana 500070\r\nUSA",
+    "payment_method": "",
+    "payment_status": "pending",
+    "created_at": "2025-12-15T07:15:34.105Z",
+    "updated_at": "2025-12-15T11:11:06.034Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 2,
+  "fields": {
+    "user": [
+      "anil"
+    ],
+    "order_number": "ORD-20251215-A67E0C36",
+    "total_amount": "400.00",
+    "status": "shipped",
+    "shipping_address": "anil\r\nBlock 1, DivyaSree Omega, Survey No. 13, Kondapur Village, Hyderabad, Telangana 500084, India\r\nhyderabad, telangana 500070\r\nUSA",
+    "payment_method": "",
+    "payment_status": "pending",
+    "created_at": "2025-12-15T11:08:06.397Z",
+    "updated_at": "2025-12-15T11:11:22.909Z"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "product": 1,
+    "quantity": 5,
+    "price": "100.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 2,
+  "fields": {
+    "order": 2,
+    "product": 1,
+    "quantity": 4,
+    "price": "100.00"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 1,
+  "fields": {
+    "action_time": "2025-12-13T18:21:27.424Z",
+    "user": [
+      "anil"
+    ],
+    "content_type": [
+      "products",
+      "product"
+    ],
+    "object_id": "1",
+    "object_repr": "rain coat",
+    "action_flag": 1,
+    "change_message": "[{\"added\": {}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 2,
+  "fields": {
+    "action_time": "2025-12-14T19:00:31.280Z",
+    "user": [
+      "anil"
+    ],
+    "content_type": [
+      "products",
+      "product"
+    ],
+    "object_id": "1",
+    "object_repr": "rain coat",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Is featured\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 3,
+  "fields": {
+    "action_time": "2025-12-15T07:17:42.394Z",
+    "user": [
+      "anil"
+    ],
+    "content_type": [
+      "products",
+      "product"
+    ],
+    "object_id": "1",
+    "object_repr": "rain coat",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Stock\", \"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 4,
+  "fields": {
+    "action_time": "2025-12-15T07:22:06.023Z",
+    "user": [
+      "anil"
+    ],
+    "content_type": [
+      "orders",
+      "order"
+    ],
+    "object_id": "1",
+    "object_repr": "OrderORD-20251215-D9044B02-anil",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Status\", \"Shipping address\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 5,
+  "fields": {
+    "action_time": "2025-12-15T11:08:49.087Z",
+    "user": [
+      "anil"
+    ],
+    "content_type": [
+      "products",
+      "product"
+    ],
+    "object_id": "1",
+    "object_repr": "rain coat",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Stock\", \"Is active\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 6,
+  "fields": {
+    "action_time": "2025-12-15T11:11:06.035Z",
+    "user": [
+      "anil"
+    ],
+    "content_type": [
+      "orders",
+      "order"
+    ],
+    "object_id": "1",
+    "object_repr": "OrderORD-20251215-D9044B02-anil",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Status\"]}}]"
+  }
+},
+{
+  "model": "admin.logentry",
+  "pk": 7,
+  "fields": {
+    "action_time": "2025-12-15T11:11:22.910Z",
+    "user": [
+      "anil"
+    ],
+    "content_type": [
+      "orders",
+      "order"
+    ],
+    "object_id": "2",
+    "object_repr": "OrderORD-20251215-A67E0C36-anil",
+    "action_flag": 2,
+    "change_message": "[{\"changed\": {\"fields\": [\"Status\", \"Shipping address\"]}}]"
+  }
+}
+]

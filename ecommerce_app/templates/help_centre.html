@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+
+{% block title %}Help Centre - E-Commerce{% endblock %}
+
+{% block content %}
+<style>
+    .help-page {
+        background: #fafafa;
+        min-height: 100vh;
+        padding: 60px 0;
+    }
+    
+    .help-card {
+        background: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.2s ease;
+        margin-bottom: 30px;
+    }
+    
+    .help-card:hover {
+        border-color: #1a1a1a;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transform: translateY(-2px);
+    }
+    
+    .help-card-header {
+        background: #1a1a1a;
+        color: white;
+        padding: 20px 25px;
+        margin: 0;
+        border: none;
+    }
+    
+    .help-card-body {
+        padding: 25px;
+    }
+    
+    .help-section h2 {
+        color: #1a1a1a;
+        font-weight: 300;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2.5rem;
+    }
+    
+    .help-section h3 {
+        color: #1a1a1a;
+        font-weight: 500;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+    }
+    
+    .help-section p, .help-section li {
+        color: #666;
+        line-height: 1.6;
+    }
+    
+    .contact-card {
+        background: #1a1a1a;
+        color: white;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .contact-card h4 {
+        color: white;
+        margin-bottom: 20px;
+    }
+    
+    .contact-btn {
+        background: white;
+        color: #1a1a1a;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 6px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s ease;
+    }
+    
+    .contact-btn:hover {
+        background: #f8f9fa;
+        color: #1a1a1a;
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+</style>
+
+<div class="help-page">
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="help-section">
+                <h2>Help Centre</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- FAQ Section -->
+        <div class="col-md-6 mb-4">
+            <div class="help-card">
+                <div class="help-card-header">
+                    <h3>Frequently Asked Questions</h3>
+                </div>
+                <div class="help-card-body">
+                    <div class="mb-4">
+                        <strong>Q: How do I track my order?</strong>
+                        <p class="mt-2">Once your order is shipped, you'll receive a tracking number via email. You can use this to track your package on our website or the carrier's website.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Q: What payment methods do you accept?</strong>
+                        <p class="mt-2">We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Q: How long does shipping take?</strong>
+                        <p class="mt-2">Standard shipping takes 5-7 business days, while express shipping takes 2-3 business days.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Q: Can I modify or cancel my order?</strong>
+                        <p class="mt-2">You can modify or cancel your order within 1 hour of placing it. After that, please contact our customer service team.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Issues -->
+        <div class="col-md-6 mb-4">
+            <div class="help-card">
+                <div class="help-card-header">
+                    <h3>Account Issues</h3>
+                </div>
+                <div class="help-card-body">
+                    <div class="mb-4">
+                        <strong>Forgot Password</strong>
+                        <p class="mt-2">Click on the "Forgot Password" link on the login page and enter your email address. We'll send you instructions to reset your password.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Update Account Information</strong>
+                        <p class="mt-2">Log into your account and go to "My Profile" to update your personal information, shipping addresses, and payment methods.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Account Security</strong>
+                        <p class="mt-2">We recommend using a strong password and enabling two-factor authentication for enhanced security.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Delete Account</strong>
+                        <p class="mt-2">To delete your account, please contact our customer service team. Note that this action cannot be undone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orders Section -->
+        <div class="col-md-6 mb-4">
+            <div class="help-card">
+                <div class="help-card-header">
+                    <h3>Orders & Delivery</h3>
+                </div>
+                <div class="help-card-body">
+                    <div class="mb-4">
+                        <strong>Order Status</strong>
+                        <p class="mt-2">You can check your order status by logging into your account and visiting the "Order History" section.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Delivery Options</strong>
+                        <p class="mt-2">We offer standard (5-7 days) and express (2-3 days) delivery options. Free shipping is available on orders over $50.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>International Shipping</strong>
+                        <p class="mt-2">We ship internationally to most countries. Delivery times and costs vary by destination.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Delivery Issues</strong>
+                        <p class="mt-2">If your package is delayed or missing, please contact us with your order number and tracking information.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Returns Section -->
+        <div class="col-md-6 mb-4">
+            <div class="help-card">
+                <div class="help-card-header">
+                    <h3>Returns & Refunds</h3>
+                </div>
+                <div class="help-card-body">
+                    <div class="mb-4">
+                        <strong>Return Policy</strong>
+                        <p class="mt-2">You can return items within 30 days of delivery for a full refund. Items must be in original condition with tags attached.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>How to Return</strong>
+                        <p class="mt-2">Log into your account, go to "Order History", and select "Return Item". Print the prepaid return label and send the item back.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Refund Process</strong>
+                        <p class="mt-2">Refunds are processed within 5-7 business days after we receive your returned item.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Exchange Policy</strong>
+                        <p class="mt-2">We offer exchanges for different sizes or colors. Processing time is typically 7-10 business days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="contact-card">
+                <h4>Still Need Help?</h4>
+                <p>Our customer support team is here to assist you.</p>
+                <a href="{% url 'contact' %}" class="contact-btn">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+{% endblock %}

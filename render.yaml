@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ecommerce-app
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn ecommerce.wsgi:application"
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: PYTHON_VERSION
+        value: "3.9.6"
+  - type: pserv
+    name: ecommerce-postgres
+    env: postgresql
+    plan: free
+    ipAllowList: []

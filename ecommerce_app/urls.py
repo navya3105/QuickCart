@@ -10,4 +10,6 @@ urlpatterns = [
     path('contact/',views.contact,name='contact'),
     path('terms/',views.terms,name='terms'),
     path('privacy/',views.privacy,name='privacy'),
+    path('help/',views.help_centre,name='help_centre'),
+    path('shipping/',views.shipping_info,name='shipping_info'),
 ]

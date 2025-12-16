@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+
+{% block title %}Shipping Information - E-Commerce{% endblock %}
+
+{% block content %}
+<style>
+    .shipping-page {
+        background: #fafafa;
+        min-height: 100vh;
+        padding: 60px 0;
+    }
+    
+    .shipping-card {
+        background: white;
+        border: 1px solid #e5e5e5;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: all 0.2s ease;
+        margin-bottom: 30px;
+    }
+    
+    .shipping-card:hover {
+        border-color: #1a1a1a;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transform: translateY(-2px);
+    }
+    
+    .shipping-card-header {
+        background: #1a1a1a;
+        color: white;
+        padding: 20px 25px;
+        margin: 0;
+        border: none;
+    }
+    
+    .shipping-card-body {
+        padding: 25px;
+    }
+    
+    .shipping-section h2 {
+        color: #1a1a1a;
+        font-weight: 300;
+        margin-bottom: 30px;
+        text-align: center;
+        font-size: 2.5rem;
+    }
+    
+    .shipping-section h3 {
+        color: #1a1a1a;
+        font-weight: 500;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+    }
+    
+    .shipping-section p, .shipping-section li {
+        color: #666;
+        line-height: 1.6;
+    }
+    
+    .shipping-table {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e5e5e5;
+        overflow: hidden;
+    }
+    
+    .shipping-table th {
+        background: #1a1a1a;
+        color: white;
+        border: none;
+        padding: 15px;
+        font-weight: 500;
+    }
+    
+    .shipping-table td {
+        border: 1px solid #e5e5e5;
+        padding: 15px;
+        color: #666;
+    }
+    
+    .highlight-box {
+        background: #1a1a1a;
+        color: white;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    .highlight-box h4 {
+        color: white;
+        margin-bottom: 15px;
+    }
+    
+    .highlight-box p {
+        color: #ccc;
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="shipping-page">
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div class="shipping-section">
+                <h2>Shipping Information</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Shipping Options -->
+        <div class="col-md-6 mb-4">
+            <div class="shipping-card">
+                <div class="shipping-card-header">
+                    <h3>Shipping Options</h3>
+                </div>
+                <div class="shipping-card-body">
+                    <div class="mb-4">
+                        <strong>Standard Shipping (5-7 business days)</strong>
+                        <p class="mt-2">$5.99 - Free on orders over $50</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Express Shipping (2-3 business days)</strong>
+                        <p class="mt-2">$12.99 - Perfect for urgent orders</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Overnight Shipping (1 business day)</strong>
+                        <p class="mt-2">$24.99 - Next business day delivery</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>International Shipping</strong>
+                        <p class="mt-2">7-14 business days - Rates calculated at checkout</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Processing Times -->
+        <div class="col-md-6 mb-4">
+            <div class="shipping-card">
+                <div class="shipping-card-header">
+                    <h3>Processing Times</h3>
+                </div>
+                <div class="shipping-card-body">
+                    <div class="mb-4">
+                        <strong>Order Processing</strong>
+                        <p class="mt-2">Orders are processed within 1-2 business days after payment confirmation.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Business Days</strong>
+                        <p class="mt-2">Monday through Friday, excluding holidays. Weekend orders are processed on the next business day.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Cut-off Times</strong>
+                        <p class="mt-2">Orders placed before 2:00 PM EST will be processed the same business day.</p>
+                    </div>
+                    <div class="mb-4">
+                        <strong>Peak Season</strong>
+                        <p class="mt-2">During holidays and sales events, processing may take 2-3 business days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shipping Rates Table -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3 class="text-center mb-4" style="color: #1a1a1a; font-weight: 500;">Shipping Rates</h3>
+            <div class="table-responsive">
+                <table class="table shipping-table">
+                    <thead>
+                        <tr>
+                            <th>Shipping Method</th>
+                            <th>Delivery Time</th>
+                            <th>Cost</th>
+                            <th>Free Shipping Threshold</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Standard Shipping</td>
+                            <td>5-7 business days</td>
+                            <td>$5.99</td>
+                            <td>$50+</td>
+                        </tr>
+                        <tr>
+                            <td>Express Shipping</td>
+                            <td>2-3 business days</td>
+                            <td>$12.99</td>
+                            <td>$100+</td>
+                        </tr>
+                        <tr>
+                            <td>Overnight Shipping</td>
+                            <td>1 business day</td>
+                            <td>$24.99</td>
+                            <td>Not available</td>
+                        </tr>
+                        <tr>
+                            <td>International Shipping</td>
+                            <td>7-14 business days</td>
+                            <td>Varies by destination</td>
+                            <td>$150+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Special Notes -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="highlight-box">
+                <h4><i class="fas fa-info-circle"></i> Important Notes</h4>
+                <ul style="text-align: left; color: #ccc;">
+                    <li>All orders are processed Monday through Friday, excluding holidays</li>
+                    <li>Tracking information will be sent to your email once your order ships</li>
+                    <li>Delivery times may vary during peak seasons and holidays</li>
+                    <li>For international orders, additional customs fees may apply</li>
+                    <li>Free shipping applies to standard delivery only</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+{% endblock %}

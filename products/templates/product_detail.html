@@ -200,13 +200,17 @@
         background: #e9ecef;
     }
     
-    .quantity-input {
+    .quantity-display {
         width: 60px;
         height: 40px;
         border: none;
         text-align: center;
         font-weight: 500;
         background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
     }
     
     .stock-info {
@@ -538,9 +542,10 @@
                                     <span class="quantity-label">Quantity:</span>
                                     <div class="quantity-controls">
                                         <button type="button" class="quantity-btn" onclick="changeQuantity(-1)">−</button>
-                                        <input type="number" id="quantity" class="quantity-input" value="1" min="1" max="{{ product.stock }}">
+                                        <span class="quantity-display" id="quantity-display">1</span>
                                         <button type="button" class="quantity-btn" onclick="changeQuantity(1)">+</button>
                                     </div>
+                                    <input type="hidden" id="quantity" value="1" min="1" max="{{ product.stock }}">
                                 </div>
                                 
                                 <!-- Action Buttons -->
@@ -679,12 +684,14 @@ function changeMainImage(thumbnail) {
 // Quantity controls
 function changeQuantity(change) {
     const quantityInput = document.getElementById('quantity');
+    const quantityDisplay = document.getElementById('quantity-display');
     const currentQuantity = parseInt(quantityInput.value);
     const newQuantity = Math.max(1, currentQuantity + change);
     const maxStock = parseInt(quantityInput.max);
     
     if (newQuantity <= maxStock) {
         quantityInput.value = newQuantity;
+        quantityDisplay.textContent = newQuantity;
         document.getElementById('cartQuantity').value = newQuantity;
     }
 }
@@ -734,8 +741,10 @@ document.querySelectorAll('.variant-option').forEach(option => {
         
         // Reset quantity if it exceeds new stock
         if (parseInt(quantityInput.value) > stock) {
-            quantityInput.value = Math.max(1, stock);
-            document.getElementById('cartQuantity').value = quantityInput.value;
+            const newQuantity = Math.max(1, stock);
+            quantityInput.value = newQuantity;
+            document.getElementById('quantity-display').textContent = newQuantity;
+            document.getElementById('cartQuantity').value = newQuantity;
         }
     });
 });
@@ -753,9 +762,9 @@ function selectRating(rating) {
     });
 }
 
-// Update cart quantity when quantity input changes
-document.getElementById('quantity').addEventListener('input', function() {
-    document.getElementById('cartQuantity').value = this.value;
+// Initialize quantity display
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('quantity-display').textContent = document.getElementById('quantity').value;
 });
 </script>
 {% endblock content %}
