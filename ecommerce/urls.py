@@ -38,6 +38,9 @@ def health_check(request):
         'allowed_hosts': settings.ALLOWED_HOSTS,
         'host_header': request.META.get('HTTP_HOST'),
         'remote_addr': request.META.get('REMOTE_ADDR'),
+        'media_url': settings.MEDIA_URL,
+        'media_root': str(settings.MEDIA_ROOT),
+        'media_root_exists': os.path.exists(settings.MEDIA_ROOT),
     })
 
 
@@ -53,12 +56,13 @@ urlpatterns = [
     path('orders/',include('orders.urls')),
 ]
 
-# Serve media files in both development and production
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Serve static and media files
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
-# Add explicit media file serving for production
-if not settings.DEBUG:
-    urlpatterns += [
-        path('media/<path:path>', serve, {'document_root': settings.MEDIA_ROOT}),
-    ]
+# Always serve media files (both development and production)
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+# Fallback media file serving for production
+urlpatterns += [
+    path('media/<path:path>', serve, {'document_root': settings.MEDIA_ROOT}),
+]

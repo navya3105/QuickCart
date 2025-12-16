@@ -4,6 +4,9 @@ set -o errexit
 
 pip install -r requirements.txt
 
+# Create media directories
+python create_media_dirs.py
+
 python manage.py collectstatic --no-input --clear
 python manage.py migrate
 
