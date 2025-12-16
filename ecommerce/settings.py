@@ -35,7 +35,19 @@ DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 if os.getenv('ALLOWED_HOSTS'):
     ALLOWED_HOSTS = [host.strip() for host in os.getenv('ALLOWED_HOSTS').split(',')]
 else:
-    ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'ecommerce-website.onrender.com', '*.onrender.com']
+    ALLOWED_HOSTS = [
+        'localhost', 
+        '127.0.0.1', 
+        'ecommerce-website.onrender.com',
+        '.onrender.com',
+        '*.onrender.com'
+    ]
+
+# Debug info (remove in production)
+if DEBUG:
+    print(f"DEBUG: {DEBUG}")
+    print(f"ALLOWED_HOSTS: {ALLOWED_HOSTS}")
+    print(f"SECRET_KEY set: {'Yes' if SECRET_KEY != 'django-insecure-fallback-key-for-development-only' else 'No'}")
 
 
 # Application definition
@@ -192,11 +204,22 @@ if not DEBUG:
 # CSRF settings for production
 CSRF_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_HTTPONLY = True
+CSRF_USE_SESSIONS = False
+CSRF_COOKIE_SAMESITE = 'Lax'
+
+# CSRF trusted origins - allow your domain
 CSRF_TRUSTED_ORIGINS = [
     'https://ecommerce-website.onrender.com',
+    'https://*.onrender.com',
 ]
 
 # Session settings
 SESSION_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = 'Lax'
+
+# Additional security settings for Render
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    USE_TZ = True
 
