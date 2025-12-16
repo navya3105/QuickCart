@@ -24,10 +24,18 @@ from django.views.decorators.csrf import csrf_exempt
 # Simple health check view
 @csrf_exempt
 def health_check(request):
+    import logging
+    logger = logging.getLogger(__name__)
+    logger.info(f"Health check request from {request.META.get('REMOTE_ADDR')}")
+    logger.info(f"Host header: {request.META.get('HTTP_HOST')}")
+    logger.info(f"X-Forwarded-Proto: {request.META.get('HTTP_X_FORWARDED_PROTO')}")
+    
     return JsonResponse({
-        'status': 'ok', 
+        'status': 'ok',
         'debug': settings.DEBUG,
-        'allowed_hosts': settings.ALLOWED_HOSTS
+        'allowed_hosts': settings.ALLOWED_HOSTS,
+        'host_header': request.META.get('HTTP_HOST'),
+        'remote_addr': request.META.get('REMOTE_ADDR'),
     })
 
 

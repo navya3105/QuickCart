@@ -32,23 +32,23 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-fallback-key-for-developme
 DEBUG = os.getenv('DEBUG', 'True').lower() == 'true'
 
 # Configure ALLOWED_HOSTS for production
-if os.getenv('ALLOWED_HOSTS'):
-    ALLOWED_HOSTS = [host.strip() for host in os.getenv('ALLOWED_HOSTS').split(',')]
-else:
-    ALLOWED_HOSTS = [
-        'localhost', 
-        '127.0.0.1', 
-        'ecommerce-website-897o.onrender.com',
-        'ecommerce-website.onrender.com',
-        '.onrender.com',
-        '*.onrender.com'
-    ]
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'ecommerce-website-897o.onrender.com',
+    '.onrender.com',
+    '*'
+]
 
-# Debug info (remove in production)
-if DEBUG:
-    print(f"DEBUG: {DEBUG}")
-    print(f"ALLOWED_HOSTS: {ALLOWED_HOSTS}")
-    print(f"SECRET_KEY set: {'Yes' if SECRET_KEY != 'django-insecure-fallback-key-for-development-only' else 'No'}")
+# Render proxy configuration
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+USE_X_FORWARDED_HOST = True
+USE_X_FORWARDED_PORT = True
+
+# Debug info
+print(f"Django starting with DEBUG: {DEBUG}")
+print(f"ALLOWED_HOSTS: {ALLOWED_HOSTS}")
+print(f"SECRET_KEY configured: {'Yes' if SECRET_KEY != 'django-insecure-fallback-key-for-development-only' else 'No'}")
 
 
 # Application definition
@@ -79,6 +79,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# Temporarily disable SSL redirect for debugging
+SECURE_SSL_REDIRECT = False
 
 ROOT_URLCONF = 'ecommerce.urls'
 
@@ -222,6 +225,30 @@ SESSION_COOKIE_SAMESITE = 'Lax'
 
 # Additional security settings for Render
 if not DEBUG:
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
-    USE_TZ = True
+    SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+
+# Logging configuration for debugging
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'INFO' if not DEBUG else 'DEBUG',
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+    },
+}
 
