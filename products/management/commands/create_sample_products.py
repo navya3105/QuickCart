@@ -19,11 +19,11 @@ class Command(BaseCommand):
             name=Category.BOOKS
         )
 
-        # Sample products
+        # Sample products (without images initially - can be added via admin)
         sample_products = [
             {
                 'name': 'Wireless Headphones',
-                'description': 'High-quality wireless headphones with noise cancellation',
+                'description': 'High-quality wireless headphones with noise cancellation. Perfect for music lovers and professionals who need crystal clear audio quality.',
                 'price': Decimal('99.99'),
                 'category': electronics,
                 'stock': 50,
@@ -31,7 +31,7 @@ class Command(BaseCommand):
             },
             {
                 'name': 'Smartphone',
-                'description': 'Latest model smartphone with advanced features',
+                'description': 'Latest model smartphone with advanced features including high-resolution camera, long battery life, and fast processing.',
                 'price': Decimal('699.99'),
                 'category': electronics,
                 'stock': 25,
@@ -39,7 +39,7 @@ class Command(BaseCommand):
             },
             {
                 'name': 'Cotton T-Shirt',
-                'description': 'Comfortable 100% cotton t-shirt',
+                'description': 'Comfortable 100% cotton t-shirt available in multiple colors and sizes. Perfect for casual wear.',
                 'price': Decimal('19.99'),
                 'category': fashion,
                 'stock': 100,
@@ -47,7 +47,7 @@ class Command(BaseCommand):
             },
             {
                 'name': 'Jeans',
-                'description': 'Classic blue jeans, various sizes',
+                'description': 'Classic blue jeans made from premium denim. Available in various sizes with a comfortable fit.',
                 'price': Decimal('49.99'),
                 'category': fashion,
                 'stock': 75,
@@ -55,7 +55,7 @@ class Command(BaseCommand):
             },
             {
                 'name': 'Python Programming Book',
-                'description': 'Complete guide to Python programming',
+                'description': 'Complete guide to Python programming for beginners and intermediate developers. Includes practical examples and exercises.',
                 'price': Decimal('29.99'),
                 'category': books,
                 'stock': 30,
