@@ -49,8 +49,8 @@ def place_order(request):
                     messages.error(request, 'Please add a default address before placing an order')
                     return redirect('profile')
                 
-                # Generate unique order number
-                order_number = f"ORD-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:8].upper()}"
+                # Generate unique order number (format: ORD-YYYYMMDD-XXXXX)
+                order_number = f"ORD-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:6].upper()}"
                 
                 # Create order
                 order = Order.objects.create(
