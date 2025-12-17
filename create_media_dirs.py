@@ -1,19 +1,20 @@
 import os
-from django.conf import settings
+from pathlib import Path
+
 
 def create_placeholder_images():
-    """Create placeholder images if they don't exist"""
+    """Create placeholder media directories without loading Django settings"""
+    base_dir = Path(__file__).resolve().parent
     media_dirs = [
-        'media/products',
-        'media/profiles', 
-        'media/carousel'
+        base_dir / 'media' / 'products',
+        base_dir / 'media' / 'profiles',
+        base_dir / 'media' / 'carousel',
     ]
-    
+
     for directory in media_dirs:
-        full_path = os.path.join(settings.BASE_DIR, directory)
-        if not os.path.exists(full_path):
-            os.makedirs(full_path, exist_ok=True)
-            print(f"Created directory: {full_path}")
+        directory.mkdir(parents=True, exist_ok=True)
+        print(f"Ensured directory exists: {directory}")
+
 
 if __name__ == "__main__":
     create_placeholder_images()
