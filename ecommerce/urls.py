@@ -23,6 +23,11 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.static import serve
 import os
 
+# Customize admin site
+admin.site.site_header = "Ecommerce Admin"
+admin.site.site_title = "Ecommerce Admin Portal"
+admin.site.index_title = "Welcome to Ecommerce Administration"
+
 # Simple health check view
 @csrf_exempt
 def health_check(request):
