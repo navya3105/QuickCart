@@ -175,19 +175,26 @@ STATICFILES_DIRS = [
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 # Cloudinary configuration
-import cloudinary
-import cloudinary.uploader
-import cloudinary.api
-
-# Configure Cloudinary from CLOUDINARY_URL environment variable
-if os.getenv('CLOUDINARY_URL'):
+cloudinary_url = os.getenv('CLOUDINARY_URL')
+if cloudinary_url:
     # Cloudinary is configured via CLOUDINARY_URL environment variable
-    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-    MEDIA_URL = '/media/'  # This will be overridden by Cloudinary URLs
+    try:
+        import cloudinary
+        import cloudinary.uploader
+        import cloudinary.api
+        DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+        MEDIA_URL = '/media/'  # This will be overridden by Cloudinary URLs
+        print("Cloudinary configured successfully")
+    except Exception as e:
+        print(f"Cloudinary configuration error: {e}")
+        # Fallback to local storage
+        MEDIA_URL = '/media/'
+        MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 else:
     # Fallback to local storage for development
     MEDIA_URL = '/media/'
     MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+    print("Using local media storage")
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
