@@ -38,9 +38,8 @@ def health_check(request):
         'allowed_hosts': settings.ALLOWED_HOSTS,
         'host_header': request.META.get('HTTP_HOST'),
         'remote_addr': request.META.get('REMOTE_ADDR'),
-        'media_url': settings.MEDIA_URL,
-        'media_root': str(settings.MEDIA_ROOT),
-        'media_root_exists': os.path.exists(settings.MEDIA_ROOT),
+        'media_storage': getattr(settings, 'DEFAULT_FILE_STORAGE', 'default'),
+        'cloudinary_configured': bool(os.getenv('CLOUDINARY_URL')),
     })
 
 
@@ -56,13 +55,9 @@ urlpatterns = [
     path('orders/',include('orders.urls')),
 ]
 
-# Serve static and media files
+# Serve static files
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
-# Always serve media files (both development and production)
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-
-# Fallback media file serving for production
-urlpatterns += [
-    path('media/<path:path>', serve, {'document_root': settings.MEDIA_ROOT}),
-]
+# Serve media files only in development (Cloudinary handles production)
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
