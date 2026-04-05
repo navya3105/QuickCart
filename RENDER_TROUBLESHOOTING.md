@@ -1,5 +1,41 @@
 # Render Deployment Troubleshooting
 
+## Quick Fix for Database Connection Error
+
+If you see `could not translate host name` error during deployment:
+
+1. **Delete the old render.yaml deployment** (if exists) from Render dashboard
+2. **Use the updated render.yaml** which properly links the database
+3. **Redeploy from the Render dashboard**
+
+The updated render.yaml now includes:
+- Proper database linking with `fromDatabase` configuration
+- Automatic DATABASE_URL environment variable
+- PostgreSQL database with proper naming
+
+## Manual Setup Alternative
+
+If using Render dashboard instead of render.yaml:
+
+1. **Create PostgreSQL Database**:
+   - Go to Render Dashboard → New → PostgreSQL
+   - Name: `ecommerce-postgres`
+   - Database Name: `ecommerce_db`
+   - User: `ecommerce_user`
+   - Plan: Free
+
+2. **Create Web Service**:
+   - Go to Render Dashboard → New → Web Service
+   - Connect your GitHub repository
+   - Build Command: `./build.sh`
+   - Start Command: `gunicorn ecommerce.wsgi:application --bind 0.0.0.0:$PORT`
+
+3. **Link Database to Web Service**:
+   - In your Web Service settings → Environment
+   - Add environment variable:
+     - Key: `DATABASE_URL`
+     - Value: Copy from your PostgreSQL database's "Internal Database URL"
+
 ## Environment Variables to Set in Render Dashboard
 
 Go to your Render service dashboard and set these environment variables:

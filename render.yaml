@@ -2,8 +2,10 @@ services:
   - type: web
     name: ecommerce-app
     env: python
+    runtime: python
     buildCommand: "./build.sh"
-    startCommand: "gunicorn ecommerce.wsgi:application"
+    startCommand: "gunicorn ecommerce.wsgi:application --bind 0.0.0.0:$PORT"
+    healthCheckPath: /
     envVars:
       - key: SECRET_KEY
         generateValue: true
@@ -11,8 +13,15 @@ services:
         value: "False"
       - key: PYTHON_VERSION
         value: "3.9.6"
-  - type: pserv
-    name: ecommerce-postgres
-    env: postgresql
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ecommerce-postgres
+          property: connectionString
+      - key: WEB_CONCURRENCY
+        value: "4"
+
+databases:
+  - name: ecommerce-postgres
+    databaseName: ecommerce_db
+    user: ecommerce_user
     plan: free
-    ipAllowList: []
