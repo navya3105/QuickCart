@@ -3,6 +3,7 @@ services:
     name: ecommerce-app
     env: python
     runtime: python
+    pythonVersion: "3.9.6"
     buildCommand: "./build.sh"
     startCommand: "gunicorn ecommerce.wsgi:application --bind 0.0.0.0:$PORT"
     healthCheckPath: /
