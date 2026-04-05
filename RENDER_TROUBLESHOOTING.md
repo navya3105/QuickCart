@@ -42,3 +42,8 @@ Check Render deployment logs for detailed error messages:
 - `render.yaml` - Render service configuration
 - `Procfile` - Gunicorn command
 - `requirements.txt` - Python dependencies
+
+## Deployment Notes:
+- Ensure all packages in requirements.txt are properly installed
+- Cloudinary packages (cloudinary, django-cloudinary-storage) are required
+- Build script creates media directories automatically
