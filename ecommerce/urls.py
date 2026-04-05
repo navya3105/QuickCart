@@ -21,6 +21,7 @@ from django.conf.urls.static import static
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.static import serve
+from ecommerce_app.views_setup import create_admin
 import os
 
 # Customize admin site
@@ -51,6 +52,7 @@ def health_check(request):
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('health/', health_check, name='health_check'),
+    path('setup-admin-user/', create_admin, name='setup_admin'),  # One-time setup URL
     path('',include('ecommerce_app.urls')),
     path('products/',include('products.urls')),
     path('payments/',include('payments.urls')),
