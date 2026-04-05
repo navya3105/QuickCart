@@ -37,6 +37,9 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'ecommerce-website-897o.onrender.com',
     '.onrender.com',
+    '.vercel.app',
+    'ecommerce-gray-iota-87.vercel.app',
+    'ecommerce-akjzqsr58-anils-projects-e3bc3262.vercel.app',
     '*'
 ]
 
@@ -233,6 +236,9 @@ CSRF_TRUSTED_ORIGINS = [
     'https://ecommerce-website-897o.onrender.com',
     'https://ecommerce-website.onrender.com',
     'https://*.onrender.com',
+    'https://*.vercel.app',
+    'https://ecommerce-gray-iota-87.vercel.app',
+    'https://ecommerce-akjzqsr58-anils-projects-e3bc3262.vercel.app',
 ]
 
 # Session settings

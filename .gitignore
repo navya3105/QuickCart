@@ -166,3 +166,4 @@ staticfiles/
 
 # Test files
 test_orders.py
+.vercel
