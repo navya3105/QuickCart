@@ -38,16 +38,21 @@ def place_order(request):
                     
                     total_amount += item.product.price * item.quantity
                 
-                # Get user's default address
+                # Get address from form or use default address
+                address_id = request.POST.get('address_id')
                 try:
-                    address = Address.objects.get(user=request.user, is_default=True)
+                    if address_id:
+                        address = Address.objects.get(id=address_id, user=request.user)
+                    else:
+                        address = Address.objects.get(user=request.user, is_default=True)
+                    
                     shipping_address = f"{address.full_name}\n{address.address_line1}\n"
                     if address.address_line2:
                         shipping_address += f"{address.address_line2}\n"
                     shipping_address += f"{address.city}, {address.state} {address.postal_code}\n{address.country}"
                 except Address.DoesNotExist:
-                    messages.error(request, 'Please add a default address before placing an order')
-                    return redirect('profile')
+                    messages.error(request, 'Please add an address before placing an order')
+                    return redirect('add_address')
                 
                 # Generate unique order number (format: ORD-YYYYMMDD-XXXXX)
                 order_number = f"ORD-{datetime.now().strftime('%Y%m%d')}-{str(uuid.uuid4())[:6].upper()}"

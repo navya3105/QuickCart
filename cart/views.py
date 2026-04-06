@@ -21,9 +21,17 @@ def checkout(request):
     total_price=0
     for item in cart_items:
         total_price+=item.product.price*item.quantity
+    
+    # Get user's addresses
+    from Profile.models import Address
+    addresses = Address.objects.filter(user=request.user)
+    default_address = addresses.filter(is_default=True).first()
+    
     context={
         'cart_items':cart_items,
-        'total_price':total_price
+        'total_price':total_price,
+        'addresses': addresses,
+        'default_address': default_address
     }
     return render(request,'checkout.html',context)
 
