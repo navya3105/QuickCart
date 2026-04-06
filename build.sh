@@ -17,6 +17,10 @@ python manage.py migrate
 echo "Creating admin superuser..."
 python manage.py create_admin
 
+# Check Cloudinary configuration
+echo "Checking Cloudinary configuration..."
+python manage.py check_cloudinary
+
 # Create sample products
 echo "Creating sample products..."
 python manage.py create_sample_products || echo "⚠️  Sample products creation skipped"
